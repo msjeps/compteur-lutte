@@ -1,4 +1,5 @@
-var CACHE_NAME = 'compteur-lutte-v0.4.1';
+var CACHE_PREFIX = 'compteur-lutte-';
+var CACHE_NAME = CACHE_PREFIX + 'v0.4.2';
 var ASSETS = [
     './',
     './index.html',
@@ -19,7 +20,7 @@ self.addEventListener('activate', function(event) {
     event.waitUntil(
         caches.keys().then(function(keys) {
             return Promise.all(
-                keys.filter(function(k) { return k !== CACHE_NAME; })
+                keys.filter(function(k) { return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE_NAME; })
                     .map(function(k) { return caches.delete(k); })
             );
         })
