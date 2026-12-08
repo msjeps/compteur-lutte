@@ -382,6 +382,9 @@ input:focus, select:focus { border-color: var(--couleur-primaire); outline: none
     padding: 0 12px 12px; justify-content: center;
 }
 .actions-seance .bouton { width: auto; flex: 1; min-width: 140px; }
+.action-avec-aide { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 140px; }
+.action-avec-aide .bouton { width: 100%; min-width: 0; }
+.aide-bouton { font-size: 0.75em; color: var(--couleur-texte-clair); text-align: center; margin-top: 4px; line-height: 1.3; }
 
 /* ===== QR CODE ===== */
 .qr-container { text-align: center; margin: 16px 0; }
@@ -691,17 +694,32 @@ input:focus, select:focus { border-color: var(--couleur-primaire); outline: none
 
     <!-- Actions -->
     <div class="actions-seance">
-        <button class="bouton bouton-outline bouton-sm" onclick="exporterCSV()">Exporter CSV</button>
-        <button class="bouton bouton-outline bouton-sm" onclick="exporterJSON()">Exporter JSON</button>
-        <button class="bouton bouton-outline bouton-sm" onclick="document.getElementById('import-json').click()">Importer JSON</button>
-        <input type="file" id="import-json" accept=".json" class="cache" onchange="importerJSON(event)">
-        <button class="bouton bouton-danger bouton-sm" onclick="confirmerNouvelle()">Nouvelle séance</button>
+        <div class="action-avec-aide">
+            <button class="bouton bouton-outline bouton-sm" onclick="exporterCSV()">Exporter CSV</button>
+            <span class="aide-bouton">Tableau des combats et classement, lisible dans Excel ou Sheets</span>
+        </div>
+        <div class="action-avec-aide">
+            <button class="bouton bouton-outline bouton-sm" onclick="exporterJSON()">Exporter JSON</button>
+            <span class="aide-bouton">Sauvegarde complète de la séance, réimportable dans l'app</span>
+        </div>
+        <div class="action-avec-aide">
+            <button class="bouton bouton-outline bouton-sm" onclick="document.getElementById('import-json').click()">Importer JSON</button>
+            <input type="file" id="import-json" accept=".json" class="cache" onchange="importerJSON(event)">
+            <span class="aide-bouton">Recharger une séance sauvegardée (fichier JSON exporté)</span>
+        </div>
+        <div class="action-avec-aide">
+            <button class="bouton bouton-danger bouton-sm" onclick="confirmerNouvelle()">Nouvelle séance</button>
+            <span class="aide-bouton">Efface tout et recommence à zéro</span>
+        </div>
     </div>
     <div class="actions-seance cache" id="zone-relancer">
         <button class="bouton bouton-secondaire bouton-sm" onclick="relancerMatchs()">Relancer les combats (rotation suivante)</button>
     </div>
     <div class="actions-seance cache" id="zone-qr-btn">
-        <button class="bouton bouton-succes bouton-sm" onclick="exporterQR()">Exporter classement (QR)</button>
+        <div class="action-avec-aide">
+            <button class="bouton bouton-succes bouton-sm" onclick="exporterQR()">Exporter classement (QR)</button>
+            <span class="aide-bouton">QR code du classement, scannable par SCAN EPS</span>
+        </div>
     </div>
 
     <!-- Pied de page -->
