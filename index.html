@@ -2361,12 +2361,16 @@ function importerJSON(evt) {
                 sauvegarderConfig();
             }
             etat = s;
+            if (!Array.isArray(etat.dispenses)) etat.dispenses = [];
+            if (!Array.isArray(etat.disqualifies)) etat.disqualifies = [];
+            if (typeof etat.rotation !== 'number') etat.rotation = 1;
+            if (typeof etat.currentMatch !== 'number') etat.currentMatch = -1;
             ecrireConfig();
             afficherGroupes();
             afficherListeMatchs();
             sauvegarder();
         } catch(err) {
-            afficherMessage('Erreur de lecture du fichier JSON.');
+            afficherMessage('Erreur de lecture du fichier JSON : ' + (err.message || err));
         }
     };
     reader.readAsText(fichier);
