@@ -1,5 +1,5 @@
 var CACHE_PREFIX = 'compteur-lutte-';
-var CACHE_NAME = CACHE_PREFIX + 'v0.4.2';
+var CACHE_NAME = CACHE_PREFIX + 'v0.5';
 var ASSETS = [
     './',
     './index.html',
